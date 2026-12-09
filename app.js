@@ -68,56 +68,35 @@
     app.append(
       h(`
       <section class="hero">
-        <p class="eyebrow">An intercultural challenge for future expats</p>
-        <h1>${esc(C.site.tagline).replace("Test yourself first.", "<em>Test yourself first.</em>")}</h1>
+        <h1>${esc(C.site.tagline)}</h1>
         <p class="lead">${esc(C.site.intro)}</p>
         <div class="hero-cta">
-          <button class="btn primary big" data-go="map">Start challenge <span class="btn-arrow">→</span></button>
-          <span class="hint">≈ 15 minutes · works on phone and laptop · sound on</span>
-        </div>
-        <div class="route" aria-hidden="true">
-          <div class="city"><span class="dot be"></span><b>Brussels</b><small>BRU · UTC+1</small></div>
-          <svg class="route-line" viewBox="0 0 400 60" preserveAspectRatio="none">
-            <path d="M5 50 Q200 -20 395 50" />
-            <circle r="4"><animateMotion dur="5s" repeatCount="indefinite" path="M5 50 Q200 -20 395 50" /></circle>
-          </svg>
-          <div class="city right"><span class="dot cn"></span><b>Beijing</b><small>PEK · UTC+8</small></div>
-        </div>
-      </section>
-
-      <section class="facts">
-        ${C.facts
-          .map(
-            (f) => `<div class="fact"><small>${esc(f.label)}</small><strong>${esc(f.value)}</strong><span>${esc(f.note)}</span></div>`
-          )
-          .join("")}
-      </section>
-
-      <section class="block">
-        <div class="block-head">
-          <p class="eyebrow">Three words to know before you land</p>
-          <h2>The basics of Chinese work culture</h2>
-        </div>
-        <div class="concepts">
-          ${C.keyConcepts
-            .map(
-              (k) => `<article class="concept"><span class="hanzi">${esc(k.hanzi)}</span><h3>${esc(k.term)}</h3><p>${esc(k.text)}</p></article>`
-            )
-            .join("")}
+          <button class="btn primary" data-go="map">Start challenge</button>
+          <span class="hint">About 15 minutes · sound on</span>
         </div>
       </section>
 
       <section class="block">
-        <div class="block-head">
-          <p class="eyebrow">How the challenge works</p>
-          <h2>Three steps, from theory to practice</h2>
-        </div>
+        <h2>Before you go</h2>
+        <dl class="facts">
+          ${C.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)} <span>${esc(f.note)}</span></dd></div>`).join("")}
+        </dl>
+      </section>
+
+      <section class="block">
+        <h2>Three words to know</h2>
+        <dl class="concepts">
+          ${C.keyConcepts.map((k) => `<div><dt>${esc(k.term)} <span>${esc(k.hanzi)}</span></dt><dd>${esc(k.text)}</dd></div>`).join("")}
+        </dl>
+      </section>
+
+      <section class="block">
+        <h2>How it works</h2>
         <ol class="howto">
-          <li><span>01</span><h3>Culture Map</h3><p>Explore Erin Meyer’s 8 scales. Guess where China sits, then compare it with Belgium.</p></li>
-          <li><span>02</span><h3>5 video scenarios</h3><p>Watch a real workplace situation, choose what you would do and see what happens.</p></li>
-          <li><span>03</span><h3>Final quiz</h3><p>8 questions to test what you learned, plus practical tips for your first weeks.</p></li>
+          <li><b>Culture Map.</b> Erin Meyer’s 8 scales: guess where China sits, then compare with Belgium.</li>
+          <li><b>5 scenarios.</b> Watch a workplace situation, choose what you would do, see what happens.</li>
+          <li><b>Quiz.</b> 8 questions to test what you learned, plus practical tips.</li>
         </ol>
-        <div class="center"><button class="btn primary" data-go="map">Start challenge →</button></div>
       </section>
     `)
     );
@@ -130,7 +109,7 @@
       h(`
       <section class="page-head">
         <p class="eyebrow">Step 1 of 3 · The Culture Map</p>
-        <h1>Eight scales that shape <em>how we work</em></h1>
+        <h1>Eight scales that shape how we work</h1>
         <p class="lead">Management professor Erin Meyer compares cultures on eight scales. No position is right or wrong: what matters is the <b>relative</b> distance between Belgium and China. For each scale, first guess where China sits.</p>
       </section>
 
@@ -230,9 +209,9 @@
 
   function guessVerdict(g, real) {
     const d = Math.abs(g - real);
-    if (d <= 10) return `🎯 Spot on: you were only ${d} points off.`;
-    if (d <= 25) return `👍 Close: ${d} points off.`;
-    return `🤔 ${d} points off. That’s exactly why this map is useful.`;
+    if (d <= 10) return `Spot on: you were only ${d} points off.`;
+    if (d <= 25) return `Close: ${d} points off.`;
+    return `${d} points off. That’s exactly why this map is useful.`;
   }
 
   function bindGuess(track, s) {
@@ -390,7 +369,7 @@
           </div>
         </div>
         <div class="player-bar">
-          <span class="player-label"><i class="rec"></i>${esc(label)}</span>
+          <span class="player-label">${esc(label)}</span>
           <button class="btn primary" id="doneBtn">${src ? "Skip video →" : doneLabel}</button>
         </div>
         ${src ? `<details class="transcript"><summary>Read what happens</summary><p>${esc(text)}</p></details>` : ""}
@@ -458,7 +437,7 @@
       h(`
       <section class="page-head center-text">
         <p class="eyebrow">Step 2 of 3 · Complete</p>
-        <h1>You got <em>${score} of ${C.scenarios.length}</em> scenarios right</h1>
+        <h1>You got ${score} of ${C.scenarios.length} scenarios right</h1>
         <p class="lead">${score === C.scenarios.length ? "Impressive. Your colleagues in Beijing will notice." : "Every mistake here is one you won’t make in Beijing."} One last step: a quick quiz to lock in what you learned.</p>
         <div class="recap">${C.scenarios
           .map(
@@ -595,7 +574,7 @@
       h(`
       <section class="page-head">
         <p class="eyebrow">Video archive</p>
-        <h1>All scenarios, <em>every outcome</em></h1>
+        <h1>All scenarios and outcomes</h1>
         <p class="lead">Rewatch any situation and both choices.</p>
       </section>
       ${C.scenarios
