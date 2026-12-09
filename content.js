@@ -1,0 +1,409 @@
+/* =====================================================================
+   ALL TEXT + VIDEO PATHS LIVE IN THIS FILE.
+   Change anything here and refresh the page, no other file needs editing.
+   - Videos: put the .mp4 in /videos and set the path. Use null if there
+     is no video yet: the site then shows the text instead.
+   - Scale positions: 0 = left end of the scale, 100 = right end.
+   ===================================================================== */
+
+window.CONTENT = {
+  site: {
+    title: "From Brussels to Beijing",
+    tagline: "Moving to China for work? Test yourself first.",
+    intro:
+      "You just accepted a job in China. Before your flight leaves Zaventem, find out how your new colleagues communicate, give feedback, make decisions and build trust. Then put it into practice in five real workplace situations.",
+    team: "Kaito Oerlemans · Yoran Croes · Xerxes Vermeulen Govers · Dávid Kovács · Emmanuel Akhere Amos",
+    course: "Intercultural Communication: Digital product, working in the host country",
+  },
+
+  facts: [
+    { label: "Time difference", value: "+7 h", note: "+6 h during Belgian summer time" },
+    { label: "Flight time", value: "≈ 11 h", note: "Brussels to Beijing, direct" },
+    { label: "Business language", value: "Mandarin", note: "English varies a lot by company" },
+    { label: "Must-have app", value: "WeChat", note: "Chats, payments, even business cards" },
+  ],
+
+  keyConcepts: [
+    {
+      term: "Mianzi",
+      hanzi: "面子",
+      text: "“Face”: a person’s dignity and reputation. Embarrassing someone in public damages it, so sensitive topics are handled privately.",
+    },
+    {
+      term: "Guanxi",
+      hanzi: "关系",
+      text: "The network of personal relationships that makes business work. Trust is built over time, often outside the office.",
+    },
+    {
+      term: "Hierarchy",
+      hanzi: "等级",
+      text: "Seniority matters. Titles are used, the most senior person often speaks first and has the final word.",
+    },
+  ],
+
+  /* Erin Meyer's Culture Map. Positions are approximate,
+     double-check them against the book before the final version. */
+  scales: [
+    {
+      id: "communicating",
+      name: "Communicating",
+      left: "Low-context",
+      right: "High-context",
+      definition:
+        "Is good communication explicit and simple, or layered and read between the lines?",
+      belgium: 45,
+      china: 85,
+      belgiumText: "Belgians tend to say what they mean, and a clear yes or no is expected about a deadline.",
+      chinaText: "Meaning often lives in context, tone and what is not said. “We will try our best” is not a promise.",
+      example:
+        "You ask if the report will be ready on Friday. Your colleague answers: “That could be difficult.” In China this often means no.",
+      scenario: 2,
+    },
+    {
+      id: "evaluating",
+      name: "Evaluating",
+      left: "Direct negative feedback",
+      right: "Indirect negative feedback",
+      definition: "How openly do people criticise work, and in front of whom?",
+      belgium: 42,
+      china: 85,
+      belgiumText: "Criticism is usually given fairly openly, sometimes even in a meeting.",
+      chinaText: "Negative feedback is softened, wrapped in positives and given in private to protect face.",
+      example:
+        "A colleague’s design has mistakes. Instead of pointing them out in the meeting, you thank them and discuss improvements one-on-one.",
+      scenario: 1,
+    },
+    {
+      id: "persuading",
+      name: "Persuading",
+      left: "Principles-first",
+      right: "Applications-first",
+      definition:
+        "Do you convince people with theory and reasoning first, or with practical results first?",
+      belgium: 30,
+      china: 65,
+      belgiumText: "Belgians often like to understand the reasoning and concept before the conclusion.",
+      chinaText:
+        "Meyer describes Chinese thinking as holistic: show how the idea fits the bigger picture and what it delivers in practice.",
+      example:
+        "Pitching a new campaign? Lead with results from a similar project and how it fits the company’s goals, not a long theory slide.",
+      scenario: 4,
+    },
+    {
+      id: "leading",
+      name: "Leading",
+      left: "Egalitarian",
+      right: "Hierarchical",
+      definition: "How big is the distance between a boss and the team?",
+      belgium: 55,
+      china: 90,
+      belgiumText: "Belgium sits in the middle: hierarchy exists, but you can usually question your manager.",
+      chinaText: "Hierarchy is clear. Titles matter and the boss is expected to lead and decide.",
+      example:
+        "In a meeting, the most senior Chinese manager speaks first. Address them by title and surname, not by first name.",
+      scenario: 3,
+    },
+    {
+      id: "deciding",
+      name: "Deciding",
+      left: "Consensual",
+      right: "Top-down",
+      definition: "Are decisions made by the group, or by the person in charge?",
+      belgium: 35,
+      china: 80,
+      belgiumText: "Belgian teams like to discuss options and reach a shared decision (think compromise).",
+      chinaText: "Decisions are made by senior people, often after internal discussion you will not see.",
+      example:
+        "Your Chinese partners cannot decide in the meeting. They need approval from a director first, so ask who decides and when.",
+      scenario: 3,
+    },
+    {
+      id: "trusting",
+      name: "Trusting",
+      left: "Task-based",
+      right: "Relationship-based",
+      definition: "Do you trust someone because of their work, or because you know them personally?",
+      belgium: 55,
+      china: 90,
+      belgiumText: "Trust grows from reliability and good work, although a drink after work helps.",
+      chinaText: "Trust is built through shared meals, time and personal connection (guanxi).",
+      example:
+        "Your new team invites you to dinner after a meeting. Going there builds the trust that makes the next project run smoothly.",
+      scenario: 5,
+    },
+    {
+      id: "disagreeing",
+      name: "Disagreeing",
+      left: "Confrontational",
+      right: "Avoids confrontation",
+      definition: "Is open debate healthy, or does it damage the relationship?",
+      belgium: 50,
+      china: 85,
+      belgiumText: "Belgians debate, but carefully, and a compromise is the goal.",
+      chinaText: "Open disagreement, especially in front of the boss, is avoided. Silence is not agreement.",
+      example:
+        "Nobody objects to your proposal in the meeting. Later, a colleague tells you privately that the budget is unrealistic.",
+      scenario: 4,
+    },
+    {
+      id: "scheduling",
+      name: "Scheduling",
+      left: "Linear-time",
+      right: "Flexible-time",
+      definition: "Is a plan fixed, or does it adapt as things change?",
+      belgium: 35,
+      china: 75,
+      belgiumText: "Plans and agendas are followed fairly strictly, and changes are announced in advance.",
+      chinaText: "Plans adapt quickly to new opportunities or instructions from management.",
+      example:
+        "A project plan changes after management approval. Stay flexible and agree on new deadlines instead of holding on to the old plan.",
+      scenario: 5,
+    },
+  ],
+
+  /* Five scenarios. `correct` is the id of the right choice. */
+  scenarios: [
+    {
+      title: "The meeting mistake",
+      scales: ["Communicating", "Evaluating"],
+      protagonist: "Thomas",
+      situation:
+        "Thomas, a Belgian employee, is working with his Chinese colleagues on a marketing campaign. During a team meeting, a colleague presents a design that contains several mistakes. Thomas notices them right away.",
+      question: "What should Thomas do?",
+      video: "videos/s1-intro.mp4",
+      correct: "b",
+      choices: {
+        a: {
+          label: "Point it out now",
+          text: "Thomas tells his colleague in front of everyone that the design is wrong and lists all the mistakes.",
+          video: "videos/s1-a.mp4",
+          outcome:
+            "Thomas criticises his colleague in front of the whole team. The colleague feels embarrassed and becomes quieter in later meetings. The design still has to be fixed, but working together has become harder.",
+        },
+        b: {
+          label: "Discuss it privately",
+          text: "Thomas thanks his colleague for the work and asks to discuss a few improvements privately after the meeting.",
+          video: "videos/s1-b.mp4",
+          outcome:
+            "Thomas discusses the mistakes privately. He explains the problems clearly and suggests improvements. His colleague feels comfortable talking about the design, and they fix it together.",
+        },
+      },
+      feedback: {
+        china: "Negative feedback is often given indirectly or privately, to avoid embarrassment (loss of face) and to protect the relationship.",
+        belgium: "Direct feedback in a meeting is more acceptable in many Belgian workplaces, although it depends on the person and the situation.",
+        lesson: "Be clear about problems, but think about how and where you give feedback.",
+      },
+    },
+    {
+      title: "The unclear answer",
+      scales: ["Communicating"],
+      protagonist: "Thomas",
+      situation:
+        "Thomas, a Belgian project manager, asks his Chinese colleague whether the project will be ready by Friday. The colleague answers: “We will try our best.” Thomas needs to report the deadline to his manager.",
+      question: "What should Thomas do?",
+      video: "videos/s2-intro.mp4",
+      correct: "b",
+      choices: {
+        a: {
+          label: "Promise Friday",
+          text: "Thomas assumes the project will definitely be finished by Friday and promises the deadline to his manager.",
+          video: "videos/s2-a.mp4",
+          outcome:
+            "Friday arrives and the project is not finished. His colleague never meant to guarantee the deadline. Thomas’s manager is disappointed because he promised something that was never confirmed.",
+        },
+        b: {
+          label: "Clarify first",
+          text: "Thomas asks what work remains and agrees on a realistic deadline and a progress update.",
+          video: "videos/s2-b.mp4",
+          outcome:
+            "Thomas finds out what is left to do and agrees on a progress update with his colleague. He can now give his manager an accurate picture of the project.",
+        },
+      },
+      feedback: {
+        china: "Communication relies more on context, politeness and implied meaning. A vague answer can be a polite way of saying “this is difficult”.",
+        belgium: "Belgian colleagues usually expect an explicit answer about whether a deadline can be met.",
+        lesson: "Never treat a polite or vague answer as a firm commitment. Clarify expectations respectfully.",
+      },
+    },
+    {
+      title: "Who makes the decision?",
+      scales: ["Leading", "Deciding"],
+      protagonist: "Pieter",
+      situation:
+        "A Belgian team is choosing a new supplier together with a Chinese company. The Belgians discuss the options and want to decide right away. Their Chinese colleagues explain they first need to discuss the proposal internally.",
+      question: "What should Pieter do?",
+      video: "videos/s3-intro.mp4",
+      correct: "b",
+      choices: {
+        a: {
+          label: "Vote right now",
+          text: "Pieter insists that everyone votes immediately so the team can move forward.",
+          video: "videos/s3-a.mp4",
+          outcome:
+            "Pieter pressures the Chinese team to decide before the right people have been consulted. They feel their internal process is being ignored, and the decision is delayed anyway.",
+        },
+        b: {
+          label: "Ask who approves",
+          text: "Pieter asks who needs to approve the decision and agrees on a date for the final answer.",
+          video: "videos/s3-b.mp4",
+          outcome:
+            "Pieter learns who is responsible for approving the supplier. The Chinese team gets time to consult the right people, and both teams agree on when the decision will be shared.",
+        },
+      },
+      feedback: {
+        china: "Many workplaces put more weight on hierarchy and approval from senior decision-makers. The real decision often happens outside the meeting room.",
+        belgium: "Belgian teams often encourage open discussion and a shared decision during the meeting itself.",
+        lesson: "Find out who has the authority to decide, and plan time for internal approval.",
+      },
+    },
+    {
+      title: "A silent disagreement",
+      scales: ["Disagreeing", "Persuading"],
+      protagonist: "Emma",
+      situation:
+        "Emma, a Belgian designer, presents a new advertising campaign to her Chinese colleagues. One colleague thinks the plan is too expensive and may not work, but he does not say so in the meeting. Emma asks whether everyone supports the idea.",
+      question: "What should Emma do?",
+      video: "videos/s4-intro.mp4",
+      correct: "b",
+      choices: {
+        a: {
+          label: "Silence means yes",
+          text: "Emma assumes everyone agrees because nobody objected, and starts producing the campaign right away.",
+          video: "videos/s4-a.mp4",
+          outcome:
+            "Emma starts production, but later her colleague raises serious concerns about the budget. The work has to be changed, wasting time and money.",
+        },
+        b: {
+          label: "Invite concerns",
+          text: "Emma invites the team to share concerns, asks for feedback on costs and results, and follows up one-on-one.",
+          video: "videos/s4-b.mp4",
+          outcome:
+            "Emma hears about the budget concerns before production starts. Her colleague explains the risks, and the team adjusts the campaign to make it realistic.",
+        },
+      },
+      feedback: {
+        china: "Open disagreement, especially in front of others, can feel uncomfortable. People also tend to judge a proposal on practical examples and results.",
+        belgium: "Open discussion and debate are more common in many Belgian teams.",
+        lesson: "Don’t read silence as agreement. Invite other opinions respectfully and back your proposal with practical evidence.",
+      },
+    },
+    {
+      title: "Building trust",
+      scales: ["Trusting", "Scheduling"],
+      protagonist: "Lucas",
+      situation:
+        "Lucas has just started working with a Chinese team. After a productive meeting, his colleagues invite him to dinner. Lucas is busy and also has to finish a project by the next morning.",
+      question: "What should Lucas do?",
+      video: "videos/s5-intro.mp4",
+      correct: "b",
+      choices: {
+        a: {
+          label: "Decline, work first",
+          text: "Lucas declines straight away and focuses fully on his work. He believes trust comes from delivering results.",
+          video: null,
+          outcome:
+            "Lucas finishes his report, but misses a chance to get to know his new colleagues, so the relationship will take longer to grow. Saying no once is fine, but avoiding these moments again and again makes working together harder.",
+        },
+        b: {
+          label: "Join, plan smart",
+          text: "Lucas checks his deadline and, if possible, joins the dinner. He also agrees on realistic priorities and deadlines.",
+          video: null,
+          outcome:
+            "Lucas gets to know his colleagues while keeping his work commitments clear. They build rapport, which makes future collaboration easier.",
+        },
+      },
+      feedback: {
+        china: "Relationship-based trust matters a lot. Business relationships grow through shared time, meals and personal rapport.",
+        belgium: "Competence, reliability and results are the main foundations of trust, although relationships matter too.",
+        extra: "Scheduling: deadlines matter in both countries, but approvals and changing priorities in China can call for flexibility.",
+        lesson: "Build relationships without neglecting your responsibilities. Plan ahead and be clear about deadlines.",
+      },
+    },
+  ],
+
+  /* Quiz: `answer` is the index (0, 1, 2) of the right option.
+     Every option has its own feedback line. */
+  quiz: [
+    {
+      q: "Your Chinese colleague says “We will try our best” about a deadline. What should you do?",
+      options: [
+        { t: "Assume the deadline is guaranteed", f: "Risky: a polite answer is not the same as a commitment." },
+        { t: "Clarify the remaining work and agree on a realistic update", f: "Right: you make it concrete without putting your colleague on the spot." },
+        { t: "Tell your manager the colleague is unreliable", f: "No: your colleague is being polite, not unreliable. The gap is in communication style." },
+      ],
+      answer: 1,
+    },
+    {
+      q: "You notice mistakes in a colleague’s work. What is the best response?",
+      options: [
+        { t: "Criticise them in front of everyone", f: "This causes a loss of face and damages the relationship." },
+        { t: "Ignore the mistakes", f: "The problem does not go away. Being clear still matters." },
+        { t: "Give respectful, specific feedback, and discuss sensitive issues privately", f: "Right: clear about the problem, careful about where you say it." },
+      ],
+      answer: 2,
+    },
+    {
+      q: "Your Chinese colleagues need internal approval before making a decision. What should you do?",
+      options: [
+        { t: "Ask who needs to approve it and agree on a follow-up date", f: "Right: you respect the hierarchy and still keep things moving." },
+        { t: "Demand an immediate vote", f: "Pushing for a vote ignores their process and usually slows things down." },
+        { t: "Assume they have rejected the idea", f: "Not at all: it is simply how decisions are made (top-down)." },
+      ],
+      answer: 0,
+    },
+    {
+      q: "Nobody disagrees with your proposal in a meeting. What should you conclude?",
+      options: [
+        { t: "Everyone definitely agrees", f: "Silence is often a way to avoid open confrontation, not a yes." },
+        { t: "The proposal is automatically approved", f: "Approval usually comes from senior people, not from silence." },
+        { t: "You should check for concerns and confirm the decision", f: "Right: ask for feedback and follow up one-on-one." },
+      ],
+      answer: 2,
+    },
+    {
+      q: "Why can a dinner invitation be useful when working with Chinese colleagues?",
+      options: [
+        { t: "It guarantees a business deal", f: "Nothing is guaranteed, but it does help the relationship." },
+        { t: "It can help build personal rapport and trust", f: "Right: in a relationship-based culture, trust grows through shared time." },
+        { t: "It replaces meeting deadlines", f: "No: deadlines still matter. Combine both." },
+      ],
+      answer: 1,
+    },
+    {
+      q: "A Chinese manager makes the final decision without asking the team. What is most likely happening?",
+      options: [
+        { t: "The manager is being rude", f: "Not rude: in a hierarchical culture this is what a good leader does." },
+        { t: "Decisions are often made top-down by senior people", f: "Right: China sits on the top-down side of Meyer’s Deciding scale." },
+        { t: "The team was ignored by mistake", f: "Unlikely: it is the normal decision-making process." },
+      ],
+      answer: 1,
+    },
+    {
+      q: "You want to convince your Chinese colleagues of a new idea. What usually works best?",
+      options: [
+        { t: "Only explain the theory behind it", f: "Theory alone often doesn’t convince. Show what it delivers." },
+        { t: "Show practical examples and how it fits the bigger picture", f: "Right: practical results and the bigger picture make your case." },
+        { t: "Keep pushing until they agree", f: "Pressure causes discomfort and quiet resistance." },
+      ],
+      answer: 1,
+    },
+    {
+      q: "A project plan in China changes after approval from management. What should you do?",
+      options: [
+        { t: "Refuse to change the plan", f: "Holding on to the old plan puts you against management." },
+        { t: "Stay flexible and agree on new deadlines", f: "Right: adapt, and make the new deadlines explicit." },
+        { t: "Ignore the change", f: "Ignoring it creates confusion and missed expectations." },
+      ],
+      answer: 1,
+    },
+  ],
+
+  tips: [
+    "Clarify vague answers such as “we will try our best” and agree on concrete next steps.",
+    "Give criticism privately and start with what went well.",
+    "Find out who makes the final decision and plan extra time for approvals.",
+    "Don’t treat silence as agreement: ask for concerns, also one-on-one.",
+    "Make time for dinners and informal moments to build relationships.",
+    "Support proposals with practical examples and results.",
+  ],
+};
