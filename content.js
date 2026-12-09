@@ -54,9 +54,9 @@ window.CONTENT = {
       belgium: 45,
       china: 85,
       belgiumText: "Belgians tend to say what they mean, and a clear yes or no is expected about a deadline.",
-      chinaText: "Meaning often lives in context, tone and what is not said. “We will try our best” is not a promise.",
+      chinaText: "Meaning often lives in context, tone and what is not said. Listeners are expected to read between the lines.",
       example:
-        "You ask if the report will be ready on Friday. Your colleague answers: “That could be difficult.” In China this often means no.",
+        "After a client visit, a colleague mentions that the client “seemed very busy today”. They are hinting that the client was not convinced.",
       scenario: 2,
     },
     {
@@ -68,9 +68,9 @@ window.CONTENT = {
       belgium: 42,
       china: 85,
       belgiumText: "Criticism is usually given fairly openly, sometimes even in a meeting.",
-      chinaText: "Negative feedback is softened, wrapped in positives and given in private to protect face.",
+      chinaText: "Negative feedback is softened and wrapped in positive words, to protect face (mianzi).",
       example:
-        "A colleague’s design has mistakes. Instead of pointing them out in the meeting, you thank them and discuss improvements one-on-one.",
+        "Your manager reads your report and says: “A good start, maybe we can look at a few parts again.” This can be serious criticism.",
       scenario: 1,
     },
     {
@@ -86,7 +86,7 @@ window.CONTENT = {
       chinaText:
         "Meyer describes Chinese thinking as holistic: show how the idea fits the bigger picture and what it delivers in practice.",
       example:
-        "Pitching a new campaign? Lead with results from a similar project and how it fits the company’s goals, not a long theory slide.",
+        "Before asking why a new process works, a Chinese partner asks how it performed at other factories and how it fits their long-term plans.",
       scenario: 4,
     },
     {
@@ -114,7 +114,7 @@ window.CONTENT = {
       belgiumText: "Belgian teams like to discuss options and reach a shared decision (think compromise).",
       chinaText: "Decisions are made by senior people, often after internal discussion you will not see.",
       example:
-        "Your Chinese partners cannot decide in the meeting. They need approval from a director first, so ask who decides and when.",
+        "A team member agrees with your plan in a meeting, but the next day their director changes it. The director’s word counts most.",
       scenario: 3,
     },
     {
@@ -128,7 +128,7 @@ window.CONTENT = {
       belgiumText: "Trust grows from reliability and good work, although a drink after work helps.",
       chinaText: "Trust is built through shared meals, time and personal connection (guanxi).",
       example:
-        "Your new team invites you to dinner after a meeting. Going there builds the trust that makes the next project run smoothly.",
+        "Before talking business, new colleagues ask about your family and hometown. This is not small talk: it is how trust starts.",
       scenario: 5,
     },
     {
@@ -140,9 +140,9 @@ window.CONTENT = {
       belgium: 50,
       china: 85,
       belgiumText: "Belgians debate, but carefully, and a compromise is the goal.",
-      chinaText: "Open disagreement, especially in front of the boss, is avoided. Silence is not agreement.",
+      chinaText: "Open disagreement, especially in front of the boss, is avoided to keep harmony in the group.",
       example:
-        "Nobody objects to your proposal in the meeting. Later, a colleague tells you privately that the budget is unrealistic.",
+        "Instead of saying “I disagree”, a colleague says: “Maybe we could also consider another option.”",
       scenario: 4,
     },
     {
@@ -156,7 +156,7 @@ window.CONTENT = {
       belgiumText: "Plans and agendas are followed fairly strictly, and changes are announced in advance.",
       chinaText: "Plans adapt quickly to new opportunities or instructions from management.",
       example:
-        "A project plan changes after management approval. Stay flexible and agree on new deadlines instead of holding on to the old plan.",
+        "A meeting agenda is a starting point: topics may change order, and a new item can appear when an opportunity comes up.",
       scenario: 5,
     },
   ],

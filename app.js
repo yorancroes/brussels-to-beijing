@@ -11,7 +11,6 @@
   const S = {
     scale: 0,
     revealed: new Set(),
-    guesses: {},
     sc: { i: 0, phase: "intro", choice: null },
     order: C.scenarios.map(() => (Math.random() < 0.5 ? ["a", "b"] : ["b", "a"])),
     scResults: [], // first choice per scenario: true/false
@@ -80,34 +79,27 @@
 
   /* ================= CULTURE MAP ================= */
   function map() {
-    const n = C.scales.length;
     app.append(
       h(`
       <section class="page-head">
         <p class="eyebrow">Step 1 of 3 · The Culture Map</p>
         <h1>Eight scales that shape how we work</h1>
-        <p class="lead">Management professor Erin Meyer compares cultures on eight scales. No position is right or wrong: what matters is the <b>relative</b> distance between Belgium and China. For each scale, first guess where China sits.</p>
+        <p class="lead">Management professor Erin Meyer compares cultures on eight scales. No position is right or wrong: what matters is the <b>relative</b> distance between Belgium and China.</p>
       </section>
 
       <section class="map-layout">
         <div class="scale-card" id="scaleCard"></div>
         <aside class="profile">
           <div class="profile-head">
-            <h3>Your culture profile</h3>
+            <h3>Belgium vs China</h3>
             <div class="legend"><span><i class="be"></i>Belgium</span><span><i class="cn"></i>China</span></div>
           </div>
           <div id="profile"></div>
-          <p class="profile-note"><span id="revCount">0</span> / ${n} scales revealed · <button class="text-btn" id="revealAll">reveal all</button></p>
         </aside>
       </section>
       <div class="center map-next" id="mapNext"></div>
     `)
     );
-    document.getElementById("revealAll").onclick = () => {
-      C.scales.forEach((s) => S.revealed.add(s.id));
-      drawScale();
-      drawProfile();
-    };
     drawScale();
     drawProfile();
   }
@@ -115,8 +107,7 @@
   function drawScale() {
     const s = C.scales[S.scale];
     const n = C.scales.length;
-    const rev = S.revealed.has(s.id);
-    const guess = S.guesses[s.id];
+    S.revealed.add(s.id);
     const card = document.getElementById("scaleCard");
     card.innerHTML = `
       <div class="scale-top">
@@ -129,98 +120,35 @@
       <p class="def">${esc(s.definition)}</p>
 
       <div class="track-wrap">
-        <div class="track ${rev ? "revealed" : "guessing"}" id="track" role="slider" tabindex="0"
-             aria-label="Your guess for China" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${guess ?? 50}">
+        <div class="track revealed">
           <div class="track-bar"></div>
-          <div class="marker guess ${guess == null ? "hidden" : ""}" style="left:${guess ?? 50}%"><span>Your guess</span></div>
-          <div class="marker be" style="left:${rev ? s.belgium : 50}%"><span>Belgium</span></div>
-          <div class="marker cn" style="left:${rev ? s.china : 50}%"><span>China</span></div>
+          <div class="marker be" style="left:${s.belgium}%"><span>Belgium</span></div>
+          <div class="marker cn" style="left:${s.china}%"><span>China</span></div>
         </div>
         <div class="track-labels"><span>${esc(s.left)}</span><span>${esc(s.right)}</span></div>
       </div>
 
-      ${
-        rev
-          ? `<div class="reveal-body">
-              ${guess != null ? `<p class="guess-score">${guessVerdict(guess, s.china)}</p>` : ""}
-              <div class="compare">
-                <div class="side be"><h4><i></i>Belgium</h4><p>${esc(s.belgiumText)}</p></div>
-                <div class="side cn"><h4><i></i>China</h4><p>${esc(s.chinaText)}</p></div>
-              </div>
-              <div class="example"><small>At work</small><p>${esc(s.example)}</p><span class="tag">You will see this in Scenario ${s.scenario}</span></div>
-            </div>`
-          : `<p class="guess-hint">${guess == null ? "Tap or drag on the scale: where do you think <b>China</b> sits?" : "Happy with your guess?"}</p>
-             <div class="center"><button class="btn primary" id="reveal">${guess == null ? "Just show me" : "Reveal the answer"}</button></div>`
-      }
+      <div class="reveal-body">
+        <div class="compare">
+          <div class="side be"><h4><i></i>Belgium</h4><p>${esc(s.belgiumText)}</p></div>
+          <div class="side cn"><h4><i></i>China</h4><p>${esc(s.chinaText)}</p></div>
+        </div>
+        <div class="example"><small>At work</small><p>${esc(s.example)}</p></div>
+      </div>
 
       <div class="scale-nav">
         <button class="btn ghost" id="prev" ${S.scale === 0 ? "disabled" : ""}>← Previous</button>
-        <button class="btn ${rev ? "primary" : "ghost"}" id="next">${S.scale === n - 1 ? "Finish map" : "Next scale"} →</button>
+        ${
+          S.scale < n - 1
+            ? `<button class="btn primary" id="next">Next scale →</button>`
+            : `<button class="btn primary" data-go="scenarios">Start the scenarios →</button>`
+        }
       </div>
     `;
     card.querySelectorAll(".dots button").forEach((b) => (b.onclick = () => setScale(+b.dataset.i)));
     card.querySelector("#prev").onclick = () => setScale(S.scale - 1);
-    card.querySelector("#next").onclick = () => {
-      S.revealed.add(s.id);
-      if (S.scale < n - 1) setScale(S.scale + 1);
-      else {
-        drawScale();
-        drawProfile();
-        document.getElementById("mapNext").scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    };
-    const r = card.querySelector("#reveal");
-    if (r)
-      r.onclick = () => {
-        S.revealed.add(s.id);
-        drawScale();
-        drawProfile();
-      };
-    if (!rev) bindGuess(card.querySelector("#track"), s);
-    else
-      requestAnimationFrame(() => {
-        card.querySelectorAll(".marker").forEach((m) => m.classList.add("in"));
-      });
-  }
-
-  function guessVerdict(g, real) {
-    const d = Math.abs(g - real);
-    if (d <= 10) return `Spot on: you were only ${d} points off.`;
-    if (d <= 25) return `Close: ${d} points off.`;
-    return `${d} points off. That’s exactly why this map is useful.`;
-  }
-
-  function bindGuess(track, s) {
-    const set = (clientX) => {
-      const r = track.getBoundingClientRect();
-      const v = Math.round(Math.min(100, Math.max(0, ((clientX - r.left) / r.width) * 100)));
-      S.guesses[s.id] = v;
-      const m = track.querySelector(".marker.guess");
-      m.classList.remove("hidden");
-      m.style.left = v + "%";
-      track.setAttribute("aria-valuenow", v);
-    };
-    let dragging = false;
-    track.addEventListener("pointerdown", (e) => {
-      dragging = true;
-      set(e.clientX);
-      track.setPointerCapture?.(e.pointerId);
-    });
-    track.addEventListener("pointermove", (e) => dragging && set(e.clientX));
-    track.addEventListener("pointerup", () => {
-      dragging = false;
-      const hint = document.querySelector(".guess-hint");
-      const btn = document.getElementById("reveal");
-      if (hint) hint.textContent = "Happy with your guess?";
-      if (btn) btn.textContent = "Reveal the answer";
-    });
-    track.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-      const cur = S.guesses[s.id] ?? 50;
-      S.guesses[s.id] = Math.min(100, Math.max(0, cur + (e.key === "ArrowRight" ? 5 : -5)));
-      drawScale();
-      document.getElementById("track").focus();
-    });
+    const next = card.querySelector("#next");
+    if (next) next.onclick = () => setScale(S.scale + 1);
   }
 
   function setScale(i) {
@@ -236,7 +164,7 @@
     const H = top * 2 + rowH * (C.scales.length - 1);
     const pts = (key) =>
       C.scales
-        .map((s, i) => (S.revealed.has(s.id) ? `${s[key]},${top + i * rowH}` : null))
+        .map((s, i) => `${s[key]},${top + i * rowH}`)
         .filter(Boolean)
         .join(" ");
     el.innerHTML = `
@@ -247,24 +175,17 @@
         </svg>
         ${C.scales
           .map((s, i) => {
-            const rev = S.revealed.has(s.id);
             return `<button class="prow ${i === S.scale ? "on" : ""}" style="top:${top + i * rowH}px" data-i="${i}">
               <span class="pname">${esc(s.name)}</span>
               <span class="pline"></span>
-              ${rev ? `<i class="pdot be" style="left:${s.belgium}%"></i><i class="pdot cn" style="left:${s.china}%"></i>` : `<i class="pq">?</i>`}
+              <i class="pdot be" style="left:${s.belgium}%"></i><i class="pdot cn" style="left:${s.china}%"></i>
             </button>`;
           })
           .join("")}
       </div>`;
     el.querySelector(".profile-chart").style.height = H + "px";
     el.querySelectorAll(".prow").forEach((b) => (b.onclick = () => setScale(+b.dataset.i)));
-    document.getElementById("revCount").textContent = S.revealed.size;
-    const next = document.getElementById("mapNext");
-    next.innerHTML =
-      S.revealed.size === C.scales.length
-        ? `<p class="done-note">Map complete. Notice how China sits further right on almost every scale? Now see what that means in practice.</p>
-           <button class="btn primary big" data-go="scenarios">Start the scenarios →</button>`
-        : `<button class="text-btn" data-go="scenarios">Skip to the scenarios →</button>`;
+    document.getElementById("mapNext").innerHTML = `<button class="text-btn" data-go="scenarios">Skip to the scenarios →</button>`;
   }
 
   /* ================= SCENARIOS ================= */
@@ -531,7 +452,6 @@
     document.getElementById("restart").onclick = () => {
       S.scale = 0;
       S.revealed.clear();
-      S.guesses = {};
       S.sc = { i: 0, phase: "intro", choice: null };
       S.scResults = [];
       S.quiz = { i: 0, answers: [] };
