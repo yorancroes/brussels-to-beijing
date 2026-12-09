@@ -68,35 +68,11 @@
     app.append(
       h(`
       <section class="hero">
-        <h1>${esc(C.site.tagline)}</h1>
+        <h1>${esc(C.site.tagline).replace("Test yourself first.", "<em>Test yourself first.</em>")}</h1>
         <p class="lead">${esc(C.site.intro)}</p>
         <div class="hero-cta">
-          <button class="btn primary" data-go="map">Start challenge</button>
-          <span class="hint">About 15 minutes · sound on</span>
+          <button class="btn primary big" data-go="map">Start challenge <span class="btn-arrow">→</span></button>
         </div>
-      </section>
-
-      <section class="block">
-        <h2>Before you go</h2>
-        <dl class="facts">
-          ${C.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)} <span>${esc(f.note)}</span></dd></div>`).join("")}
-        </dl>
-      </section>
-
-      <section class="block">
-        <h2>Three words to know</h2>
-        <dl class="concepts">
-          ${C.keyConcepts.map((k) => `<div><dt>${esc(k.term)} <span>${esc(k.hanzi)}</span></dt><dd>${esc(k.text)}</dd></div>`).join("")}
-        </dl>
-      </section>
-
-      <section class="block">
-        <h2>How it works</h2>
-        <ol class="howto">
-          <li><b>Culture Map.</b> Erin Meyer’s 8 scales: guess where China sits, then compare with Belgium.</li>
-          <li><b>5 scenarios.</b> Watch a workplace situation, choose what you would do, see what happens.</li>
-          <li><b>Quiz.</b> 8 questions to test what you learned, plus practical tips.</li>
-        </ol>
       </section>
     `)
     );
