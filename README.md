@@ -41,4 +41,4 @@ Then open http://localhost:8000.
 
 ## Hosting
 
-Hosted for free on GitHub Pages: every push to `main` updates the live site within a minute.
+Live at https://yorancroes.github.io/brussels-to-beijing/ (free GitHub Pages hosting): every push to `main` updates the live site within a minute.
