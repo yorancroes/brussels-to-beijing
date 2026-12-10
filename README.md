@@ -2,7 +2,7 @@
 
 An interactive website that prepares Belgian employees to work in China, built for the Intercultural Communication course.
 
-**Flow:** Home → Culture Map (Erin Meyer's 8 scales, guess then reveal) → 5 video scenarios (intro video → choose A/B → outcome video → feedback) → 8-question quiz → results and tips. There is also a video archive page.
+**Flow:** Home → Culture Map (Erin Meyer's 8 scales, guess then reveal) → 5 video scenarios (intro video → choose A/B → outcome video → feedback) → 9-question quiz → results and tips. There is also a video archive page.
 
 ## Editing text
 

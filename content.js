@@ -115,7 +115,7 @@ window.CONTENT = {
       chinaText: "Decisions are made by senior people, often after internal discussion you will not see.",
       example:
         "A team member agrees with your plan in a meeting, but the next day their director changes it. The director’s word counts most.",
-      scenario: 3,
+      scenario: null,
     },
     {
       id: "trusting",
@@ -226,34 +226,34 @@ window.CONTENT = {
       },
     },
     {
-      title: "Who makes the decision?",
-      scales: ["Leading", "Deciding"],
-      protagonist: "Pieter",
+      title: "The guest speaker",
+      scales: ["Leading", "Evaluating"],
+      protagonist: "Yoran",
       situation:
-        "A Belgian team is choosing a new supplier together with a Chinese company. The Belgians discuss the options and want to decide right away. Their Chinese colleagues explain they first need to discuss the proposal internally.",
-      question: "What should Pieter do?",
+        "Yoran, a young Belgian employee, is invited as a guest speaker at a Chinese company. The host introduces him warmly and the audience applauds. His talk is about Belgian public transport, De Lijn and the NMBS, which are not always reliable.",
+      question: "How should Yoran give his talk?",
       video: "videos/s3-intro.mp4",
       correct: "b",
       choices: {
         a: {
-          label: "Vote right now",
-          text: "Pieter insists that everyone votes immediately so the team can move forward.",
+          label: "Casual and blunt",
+          text: "Yoran shows up in a hoodie, skips the thank-you and says straight away that Belgian public services are bad, using rude language.",
           video: "videos/s3-a.mp4",
           outcome:
-            "Pieter pressures the Chinese team to decide before the right people have been consulted. They feel their internal process is being ignored, and the decision is delayed anyway.",
+            "The audience is uncomfortable. By dressing casually, skipping the thanks and swearing, Yoran comes across as disrespectful to his hosts. His blunt complaints make the talk feel unprofessional, and the host loses face for inviting him.",
         },
         b: {
-          label: "Ask who approves",
-          text: "Pieter asks who needs to approve the decision and agrees on a date for the final answer.",
+          label: "Formal and respectful",
+          text: "Yoran dresses formally, first thanks his hosts for the invitation, and mentions the problems in a polite, balanced way.",
           video: "videos/s3-b.mp4",
           outcome:
-            "Pieter learns who is responsible for approving the supplier. The Chinese team gets time to consult the right people, and both teams agree on when the decision will be shared.",
+            "Yoran thanks everyone for having him and is honest that the trains and buses are sometimes late, but frames it positively. The audience feels respected, the host looks good for inviting him, and people listen to his message.",
         },
       },
       feedback: {
-        china: "Many workplaces put more weight on hierarchy and approval from senior decision-makers. The real decision often happens outside the meeting room.",
-        belgium: "Belgian teams often encourage open discussion and a shared decision during the meeting itself.",
-        lesson: "Find out who has the authority to decide, and plan time for internal approval.",
+        china: "Formality shows respect for the hosts and for the status of the occasion. Thanking the people who invited you comes first, and criticism is softened so nobody loses face.",
+        belgium: "Belgians often appreciate a relaxed, self-mocking speaker who is blunt about problems at home, even about their own country.",
+        lesson: "As a guest, dress and speak formally, thank your hosts first, and give criticism in a polite, balanced way.",
       },
     },
     {
@@ -343,13 +343,22 @@ window.CONTENT = {
       answer: 2,
     },
     {
-      q: "Your Chinese colleagues need internal approval before making a decision. What should you do?",
+      q: "You are invited to give a presentation at a Chinese company. How do you start?",
       options: [
-        { t: "Ask who needs to approve it and agree on a follow-up date", f: "Right: you respect the hierarchy and still keep things moving." },
-        { t: "Demand an immediate vote", f: "Pushing for a vote ignores their process and usually slows things down." },
-        { t: "Assume they have rejected the idea", f: "Not at all: it is simply how decisions are made (top-down)." },
+        { t: "Jump straight into your first slide to save time", f: "Efficient, but it skips the respect your hosts expect." },
+        { t: "Thank your hosts for the invitation first", f: "Right: thanking the people who invited you shows respect and gives them face." },
+        { t: "Open with a joke about your own boss", f: "Joking about a superior can feel disrespectful in a hierarchical culture." },
       ],
-      answer: 0,
+      answer: 1,
+    },
+    {
+      q: "As a guest speaker you have to mention a problem in your own country. What works best in China?",
+      options: [
+        { t: "Be blunt and use strong language, it sounds honest", f: "Rude language and harsh complaints come across as unprofessional." },
+        { t: "Leave the problem out completely", f: "You can be honest: what matters is how you say it." },
+        { t: "Mention it politely and balance it with something positive", f: "Right: honest, but softened, so nobody loses face." },
+      ],
+      answer: 2,
     },
     {
       q: "Nobody disagrees with your proposal in a meeting. What should you conclude?",
@@ -402,6 +411,7 @@ window.CONTENT = {
     "Clarify vague answers such as “we will try our best” and agree on concrete next steps.",
     "Give criticism privately and start with what went well.",
     "Find out who makes the final decision and plan extra time for approvals.",
+    "When you present as a guest, dress formally and thank your hosts first.",
     "Don’t treat silence as agreement: ask for concerns, also one-on-one.",
     "Make time for dinners and informal moments to build relationships.",
     "Support proposals with practical examples and results.",
