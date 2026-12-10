@@ -17,13 +17,11 @@ An interactive website that prepares Belgian employees to work in China, built f
 
 ## Replacing the videos
 
-The videos in `videos/` are **draft cuts of the raw takes** (they still show the clapperboard and use camera audio). When the final edits are ready:
+The videos in `videos/` are the **final edits**, compressed to 720p H.264. To replace one:
 
 1. Export from Premiere as H.264 MP4, 1280×720 (or 1920×1080), aim for under 10 MB per clip.
-2. Give them the same names (`s1-intro.mp4`, `s1-a.mp4`, `s1-b.mp4`, … `s5-b.mp4`) and drop them in `videos/`.
+2. Give it the same name (`s1-intro.mp4`, `s1-a.mp4`, `s1-b.mp4`, … `s5-b.mp4`) and drop it in `videos/`.
    Choice `a` is the first option in `content.js` (the wrong one in our script) and `b` is the second.
-3. Scenario 5's outcomes are `null` right now, so the site shows the text instead. Add `s5-a.mp4` / `s5-b.mp4` and set
-   `video: "videos/s5-a.mp4"` in `content.js`.
 
 To compress a video yourself (optional):
 

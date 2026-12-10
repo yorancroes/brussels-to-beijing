@@ -300,14 +300,14 @@ window.CONTENT = {
         a: {
           label: "Decline, work first",
           text: "Lucas declines straight away and focuses fully on his work. He believes trust comes from delivering results.",
-          video: null,
+          video: "videos/s5-a.mp4",
           outcome:
             "Lucas finishes his report, but misses a chance to get to know his new colleagues, so the relationship will take longer to grow. Saying no once is fine, but avoiding these moments again and again makes working together harder.",
         },
         b: {
           label: "Join, plan smart",
           text: "Lucas checks his deadline and, if possible, joins the dinner. He also agrees on realistic priorities and deadlines.",
-          video: null,
+          video: "videos/s5-b.mp4",
           outcome:
             "Lucas gets to know his colleagues while keeping his work commitments clear. They build rapport, which makes future collaboration easier.",
         },
