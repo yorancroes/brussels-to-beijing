@@ -20,7 +20,7 @@ window.CONTENT = {
     { label: "Time difference", value: "+7 h", note: "+6 h during Belgian summer time" },
     { label: "Flight time", value: "≈ 11 h", note: "Brussels to Beijing, direct" },
     { label: "Business language", value: "Mandarin", note: "English varies a lot by company" },
-    { label: "Must-have app", value: "WeChat", note: "Chats, payments, even business cards" },
+    { label: "Essential app", value: "WeChat", note: "Used for chats, payments and business cards" },
   ],
 
   keyConcepts: [
@@ -37,7 +37,7 @@ window.CONTENT = {
     {
       term: "Hierarchy",
       hanzi: "等级",
-      text: "Seniority matters. Titles are used, the most senior person often speaks first and has the final word.",
+      text: "Seniority matters. People use titles, and the most senior person often speaks first and has the final word.",
     },
   ],
 
@@ -53,7 +53,7 @@ window.CONTENT = {
         "Is good communication explicit and simple, or layered and read between the lines?",
       belgium: 45,
       china: 85,
-      belgiumText: "Belgians tend to say what they mean, and a clear yes or no is expected about a deadline.",
+      belgiumText: "Belgians tend to say what they mean and expect a clear yes or no, for example about a deadline.",
       chinaText: "Meaning often lives in context, tone and what is not said. Listeners are expected to read between the lines.",
       example:
         "After a client visit, a colleague mentions that the client “seemed very busy today”. They are hinting that the client was not convinced.",
@@ -68,7 +68,7 @@ window.CONTENT = {
       belgium: 42,
       china: 85,
       belgiumText: "Criticism is usually given fairly openly, sometimes even in a meeting.",
-      chinaText: "Negative feedback is softened and wrapped in positive words, to protect face (mianzi).",
+      chinaText: "Negative feedback is softened and framed with positive comments to protect face (mianzi).",
       example:
         "Your manager reads your report and says: “A good start, maybe we can look at a few parts again.” This can be serious criticism.",
       scenario: 1,
@@ -82,11 +82,11 @@ window.CONTENT = {
         "Do you convince people with theory and reasoning first, or with practical results first?",
       belgium: 30,
       china: 65,
-      belgiumText: "Belgians often like to understand the reasoning and concept before the conclusion.",
+      belgiumText: "Belgians often want to understand the reasoning behind an idea before they accept the conclusion.",
       chinaText:
-        "Meyer does not place China on this scale: she calls Asian thinking holistic (our dot is only an estimate). Show how the idea fits the bigger picture and what it delivers in practice.",
+        "Meyer does not place China on this scale; she describes Asian thinking as holistic, so our position is an estimate. Show how an idea fits the bigger picture and what it delivers in practice.",
       example:
-        "Before asking why a new process works, a Chinese partner asks how it performed at other factories and how it fits their long-term plans.",
+        "Instead of asking why a new process works, a Chinese partner asks how it performed at other factories and how it fits their long-term plans.",
       scenario: null,
     },
     {
@@ -111,7 +111,7 @@ window.CONTENT = {
       definition: "Are decisions made by the group, or by the person in charge?",
       belgium: 35,
       china: 80,
-      belgiumText: "Belgian teams like to discuss options and reach a shared decision (think compromise).",
+      belgiumText: "Belgian teams prefer to discuss options and reach a shared decision, often through compromise.",
       chinaText: "Decisions are made by senior people, often after internal discussion you will not see.",
       example:
         "A team member agrees with your plan in a meeting, but the next day their director changes it. The director’s word counts most.",
@@ -125,7 +125,7 @@ window.CONTENT = {
       definition: "Do you trust someone because of their work, or because you know them personally?",
       belgium: 55,
       china: 90,
-      belgiumText: "Trust grows from reliability and good work, although a drink after work helps.",
+      belgiumText: "Trust grows from reliability and good work, although a drink after work also helps.",
       chinaText: "Trust is built through shared meals, time and personal connection (guanxi).",
       example:
         "Before talking business, new colleagues ask about your family and hometown. This is not small talk: it is how trust starts.",
@@ -139,7 +139,7 @@ window.CONTENT = {
       definition: "Is open debate healthy, or does it damage the relationship?",
       belgium: 50,
       china: 85,
-      belgiumText: "Belgians debate, but carefully, and a compromise is the goal.",
+      belgiumText: "Belgians debate, but carefully, with compromise as the goal.",
       chinaText: "Open disagreement, especially in front of the boss, is avoided to keep harmony in the group.",
       example:
         "Instead of saying “I disagree”, a colleague says: “Maybe we could also consider another option.”",
@@ -168,7 +168,7 @@ window.CONTENT = {
       scales: ["Communicating", "Evaluating"],
       protagonist: "Thomas",
       situation:
-        "Thomas, a Belgian employee, is in a team meeting with his Chinese colleagues. One colleague presents the sales figures for 2026, but the presentation contains mistakes: it claims part of the customers are children, while the company does not sell to children. Thomas notices right away.",
+        "Thomas, a Belgian employee, is in a team meeting with his Chinese colleagues. One colleague presents the sales figures for 2026, but the presentation contains mistakes: it states that some of the customers are children, although the company does not sell to children. Thomas notices right away.",
       question: "What should Thomas do?",
       video: "videos/s1-intro.mp4",
       correct: "b",
@@ -209,7 +209,7 @@ window.CONTENT = {
           text: "Thomas assumes the project will definitely be finished by Friday and promises the deadline to his manager.",
           video: "videos/s2-a.mp4",
           outcome:
-            "Friday arrives and the project is not finished. His colleague never meant to guarantee the deadline. Thomas’s manager is disappointed because he promised something that was never confirmed.",
+            "Friday arrives and the project is not finished. His colleague never meant to guarantee the deadline. Thomas’s manager is disappointed, because Thomas promised a deadline that was never confirmed.",
         },
         b: {
           label: "Clarify first",
@@ -222,7 +222,7 @@ window.CONTENT = {
       feedback: {
         china: "Communication relies more on context, politeness and implied meaning. A vague answer can be a polite way of saying “this is difficult”.",
         belgium: "Belgian colleagues usually expect an explicit answer about whether a deadline can be met.",
-        lesson: "Never treat a polite or vague answer as a firm commitment. Clarify expectations respectfully.",
+        lesson: "Do not treat a polite or vague answer as a firm commitment. Clarify expectations respectfully.",
       },
     },
     {
@@ -313,8 +313,8 @@ window.CONTENT = {
         },
       },
       feedback: {
-        china: "Relationship-based trust matters a lot. Business relationships grow through shared time, meals, evenings out and personal rapport.",
-        belgium: "Competence, reliability and results are the main foundations of trust, although relationships matter too.",
+        china: "Relationship-based trust is central. Business relationships grow through shared time, meals, evenings out and personal rapport.",
+        belgium: "Trust rests mainly on competence, reliability and results, although relationships matter too.",
         extra: "Scheduling: deadlines matter in both countries, but approvals and changing priorities in China can call for flexibility.",
         lesson: "Build relationships without neglecting your responsibilities. Plan ahead and be clear about deadlines.",
       },
@@ -328,7 +328,7 @@ window.CONTENT = {
       q: "Your Chinese colleague says “We will try our best” about a deadline. What should you do?",
       options: [
         { t: "Assume the deadline is guaranteed", f: "Risky: a polite answer is not the same as a commitment." },
-        { t: "Clarify the remaining work and agree on a realistic update", f: "Right: you make it concrete without putting your colleague on the spot." },
+        { t: "Clarify the remaining work and agree on a realistic deadline", f: "Right: you make it concrete without putting your colleague on the spot." },
         { t: "Tell your manager the colleague is unreliable", f: "No: your colleague is being polite, not unreliable. The gap is in communication style." },
       ],
       answer: 1,
@@ -354,7 +354,7 @@ window.CONTENT = {
     {
       q: "As a guest speaker you have to mention a problem in your own country. What works best in China?",
       options: [
-        { t: "Be blunt and use strong language, it sounds honest", f: "Rude language and harsh complaints come across as unprofessional." },
+        { t: "Be blunt and use strong language, because it sounds honest", f: "Rude language and harsh complaints come across as unprofessional." },
         { t: "Leave the problem out completely", f: "You can be honest: what matters is how you say it." },
         { t: "Mention it politely and balance it with something positive", f: "Right: honest, but softened, so nobody loses face." },
       ],
@@ -381,7 +381,7 @@ window.CONTENT = {
     {
       q: "A Chinese manager makes the final decision without asking the team. What is most likely happening?",
       options: [
-        { t: "The manager is being rude", f: "Not rude: in a hierarchical culture this is what a good leader does." },
+        { t: "The manager is being rude", f: "Not rude: in a hierarchical culture, leaders are expected to decide." },
         { t: "Decisions are often made top-down by senior people", f: "Right: China sits on the top-down side of Meyer’s Deciding scale." },
         { t: "The team was ignored by mistake", f: "Unlikely: it is the normal decision-making process." },
       ],
@@ -413,7 +413,7 @@ window.CONTENT = {
     "Find out who makes the final decision and plan extra time for approvals.",
     "When you present as a guest, dress formally and thank your hosts first.",
     "Address senior colleagues by title and surname (the family name comes first in Chinese names).",
-    "Don’t treat silence as agreement: ask for concerns, also one-on-one.",
+    "Don’t treat silence as agreement. Ask for concerns, including in one-on-one conversations.",
     "Make time for dinners and informal moments to build relationships.",
     "Support proposals with practical examples and results.",
   ],

@@ -302,7 +302,7 @@
         <div class="verdict">
           <span class="v-icon">${ok ? "✓" : "✕"}</span>
           <div>
-            <h2>${ok ? "Well done! Here’s why this works…" : "Not quite. Here’s why…"}</h2>
+            <h2>${ok ? "Good choice. Here’s why it works" : "Not quite. Here’s why"}</h2>
             <p>You chose: <b>${esc(sc.choices[k].label)}</b>. ${esc(sc.choices[k].outcome)}</p>
           </div>
         </div>
