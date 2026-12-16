@@ -84,10 +84,10 @@ window.CONTENT = {
       china: 65,
       belgiumText: "Belgians often like to understand the reasoning and concept before the conclusion.",
       chinaText:
-        "Meyer describes Chinese thinking as holistic: show how the idea fits the bigger picture and what it delivers in practice.",
+        "Meyer does not place China on this scale: she calls Asian thinking holistic (our dot is only an estimate). Show how the idea fits the bigger picture and what it delivers in practice.",
       example:
         "Before asking why a new process works, a Chinese partner asks how it performed at other factories and how it fits their long-term plans.",
-      scenario: 4,
+      scenario: null,
     },
     {
       id: "leading",
@@ -101,7 +101,7 @@ window.CONTENT = {
       chinaText: "Hierarchy is clear. Titles matter and the boss is expected to lead and decide.",
       example:
         "In a meeting, the most senior Chinese manager speaks first. Address them by title and surname, not by first name.",
-      scenario: 3,
+      scenario: 4,
     },
     {
       id: "deciding",
@@ -143,7 +143,7 @@ window.CONTENT = {
       chinaText: "Open disagreement, especially in front of the boss, is avoided to keep harmony in the group.",
       example:
         "Instead of saying “I disagree”, a colleague says: “Maybe we could also consider another option.”",
-      scenario: 4,
+      scenario: null,
     },
     {
       id: "scheduling",
@@ -168,24 +168,24 @@ window.CONTENT = {
       scales: ["Communicating", "Evaluating"],
       protagonist: "Thomas",
       situation:
-        "Thomas, a Belgian employee, is working with his Chinese colleagues on a marketing campaign. During a team meeting, a colleague presents a design that contains several mistakes. Thomas notices them right away.",
+        "Thomas, a Belgian employee, is in a team meeting with his Chinese colleagues. One colleague presents the sales figures for 2026, but the presentation contains mistakes: it claims part of the customers are children, while the company does not sell to children. Thomas notices right away.",
       question: "What should Thomas do?",
       video: "videos/s1-intro.mp4",
       correct: "b",
       choices: {
         a: {
           label: "Point it out now",
-          text: "Thomas tells his colleague in front of everyone that the design is wrong and lists all the mistakes.",
+          text: "Thomas interrupts the presentation and corrects his colleague in front of everyone.",
           video: "videos/s1-a.mp4",
           outcome:
-            "Thomas criticises his colleague in front of the whole team. The colleague feels embarrassed and becomes quieter in later meetings. The design still has to be fixed, but working together has become harder.",
+            "Thomas corrects his colleague in front of the whole team. The colleague feels embarrassed and becomes quieter in later meetings. The presentation still has to be fixed, but working together has become harder.",
         },
         b: {
           label: "Discuss it privately",
-          text: "Thomas thanks his colleague for the work and asks to discuss a few improvements privately after the meeting.",
+          text: "Thomas lets his colleague finish and, after the meeting, talks to him privately about a few improvements.",
           video: "videos/s1-b.mp4",
           outcome:
-            "Thomas discusses the mistakes privately. He explains the problems clearly and suggests improvements. His colleague feels comfortable talking about the design, and they fix it together.",
+            "Thomas discusses the mistakes privately. He explains the problem clearly and suggests working on improvements together. His colleague feels comfortable talking about it, and they fix the figures together.",
         },
       },
       feedback: {
@@ -213,10 +213,10 @@ window.CONTENT = {
         },
         b: {
           label: "Clarify first",
-          text: "Thomas asks what work remains and agrees on a realistic deadline and a progress update.",
+          text: "Thomas asks what work remains and, based on the answer, agrees on a realistic deadline.",
           video: "videos/s2-b.mp4",
           outcome:
-            "Thomas finds out what is left to do and agrees on a progress update with his colleague. He can now give his manager an accurate picture of the project.",
+            "Thomas finds out the websites still have to be developed. He sees that Friday is not realistic and proposes moving the deadline. He can now give his manager an accurate picture of the project.",
         },
       },
       feedback: {
@@ -257,34 +257,34 @@ window.CONTENT = {
       },
     },
     {
-      title: "A silent disagreement",
-      scales: ["Disagreeing", "Persuading"],
-      protagonist: "Emma",
+      title: "The first meeting",
+      scales: ["Leading", "Trusting"],
+      protagonist: "Pieter",
       situation:
-        "Emma, a Belgian designer, presents a new advertising campaign to her Chinese colleagues. One colleague thinks the plan is too expensive and may not work, but he does not say so in the meeting. Emma asks whether everyone supports the idea.",
-      question: "What should Emma do?",
+        "Pieter, a Belgian employee, arrives for his first day at a Chinese company. A senior manager comes to welcome him: “Hi, nice to meet you. Welcome to this company.” Pieter has seen the manager’s full name in his emails.",
+      question: "How should Pieter greet the manager?",
       video: "videos/s4-intro.mp4",
       correct: "b",
       choices: {
         a: {
-          label: "Silence means yes",
-          text: "Emma assumes everyone agrees because nobody objected, and starts producing the campaign right away.",
+          label: "First-name basis",
+          text: "Pieter shakes hands and casually calls the manager by his name, without a title, as he would with a colleague in Belgium.",
           video: "videos/s4-a.mp4",
           outcome:
-            "Emma starts production, but later her colleague raises serious concerns about the budget. The work has to be changed, wasting time and money.",
+            "The manager smiles politely, but the greeting feels too familiar for a first meeting with a senior person. Pieter comes across as careless about status, and the relationship starts on a slightly awkward note.",
         },
         b: {
-          label: "Invite concerns",
-          text: "Emma invites the team to share concerns, asks for feedback on costs and results, and follows up one-on-one.",
+          label: "Title and thanks",
+          text: "Pieter shakes hands, addresses the manager as “Mr.” with his surname, and thanks him for having him.",
           video: "videos/s4-b.mp4",
           outcome:
-            "Emma hears about the budget concerns before production starts. Her colleague explains the risks, and the team adjusts the campaign to make it realistic.",
+            "The manager feels respected. By using his title and thanking him, Pieter shows he understands the hierarchy, and the relationship gets off to a good start.",
         },
       },
       feedback: {
-        china: "Open disagreement, especially in front of others, can feel uncomfortable. People also tend to judge a proposal on practical examples and results.",
-        belgium: "Open discussion and debate are more common in many Belgian teams.",
-        lesson: "Don’t read silence as agreement. Invite other opinions respectfully and back your proposal with practical evidence.",
+        china: "Hierarchy is clear and titles matter. Senior people are addressed by title and surname, especially at a first meeting. Remember that Chinese names put the family name first.",
+        belgium: "Many Belgian workplaces switch to first names quickly, even with a manager, and a casual greeting is rarely a problem.",
+        lesson: "Use a title and surname with senior Chinese colleagues until they invite you to be less formal, and thank your hosts.",
       },
     },
     {
@@ -292,28 +292,28 @@ window.CONTENT = {
       scales: ["Trusting", "Scheduling"],
       protagonist: "Lucas",
       situation:
-        "Lucas has just started working with a Chinese team. After a productive meeting, his colleagues invite him to dinner. Lucas is busy and also has to finish a project by the next morning.",
+        "Lucas, a Belgian employee, has just started working with a Chinese team. In the evening a colleague sends him a message: “Hey, wanna come to the party tonight with all the coworkers?” Lucas is busy: he has a deadline at 8:00 the next morning.",
       question: "What should Lucas do?",
       video: "videos/s5-intro.mp4",
       correct: "b",
       choices: {
         a: {
           label: "Decline, work first",
-          text: "Lucas declines straight away and focuses fully on his work. He believes trust comes from delivering results.",
+          text: "Lucas replies straight away: “Too much work, can’t come, sorry.” He believes trust comes from delivering results.",
           video: "videos/s5-a.mp4",
           outcome:
             "Lucas finishes his report, but misses a chance to get to know his new colleagues, so the relationship will take longer to grow. Saying no once is fine, but avoiding these moments again and again makes working together harder.",
         },
         b: {
-          label: "Join, plan smart",
-          text: "Lucas checks his deadline and, if possible, joins the dinner. He also agrees on realistic priorities and deadlines.",
+          label: "Make time to join",
+          text: "Lucas checks what is left for his deadline, then replies that he will make some time and is glad to join everyone tonight.",
           video: "videos/s5-b.mp4",
           outcome:
-            "Lucas gets to know his colleagues while keeping his work commitments clear. They build rapport, which makes future collaboration easier.",
+            "Lucas plans his work so he can still meet the deadline, and spends the evening getting to know his colleagues. They build rapport, which makes future collaboration easier.",
         },
       },
       feedback: {
-        china: "Relationship-based trust matters a lot. Business relationships grow through shared time, meals and personal rapport.",
+        china: "Relationship-based trust matters a lot. Business relationships grow through shared time, meals, evenings out and personal rapport.",
         belgium: "Competence, reliability and results are the main foundations of trust, although relationships matter too.",
         extra: "Scheduling: deadlines matter in both countries, but approvals and changing priorities in China can call for flexibility.",
         lesson: "Build relationships without neglecting your responsibilities. Plan ahead and be clear about deadlines.",
@@ -361,13 +361,13 @@ window.CONTENT = {
       answer: 2,
     },
     {
-      q: "Nobody disagrees with your proposal in a meeting. What should you conclude?",
+      q: "On your first day, a senior Chinese manager welcomes you. How do you greet him?",
       options: [
-        { t: "Everyone definitely agrees", f: "Silence is often a way to avoid open confrontation, not a yes." },
-        { t: "The proposal is automatically approved", f: "Approval usually comes from senior people, not from silence." },
-        { t: "You should check for concerns and confirm the decision", f: "Right: ask for feedback and follow up one-on-one." },
+        { t: "By his name only, to keep it friendly", f: "Too familiar for a first meeting with a senior person." },
+        { t: "With “Mr.” and his surname, and thank him for having you", f: "Right: the title shows respect for his position, and thanking him gives face." },
+        { t: "With a joke to break the ice", f: "Humour can come later. A first meeting with a senior person calls for formality." },
       ],
-      answer: 2,
+      answer: 1,
     },
     {
       q: "Why can a dinner invitation be useful when working with Chinese colleagues?",
@@ -412,6 +412,7 @@ window.CONTENT = {
     "Give criticism privately and start with what went well.",
     "Find out who makes the final decision and plan extra time for approvals.",
     "When you present as a guest, dress formally and thank your hosts first.",
+    "Address senior colleagues by title and surname (the family name comes first in Chinese names).",
     "Don’t treat silence as agreement: ask for concerns, also one-on-one.",
     "Make time for dinners and informal moments to build relationships.",
     "Support proposals with practical examples and results.",
