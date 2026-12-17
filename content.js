@@ -83,8 +83,12 @@ window.CONTENT = {
       belgium: 30,
       china: 65,
       belgiumText: "Belgians often want to understand the reasoning behind an idea before they accept the conclusion.",
+      notice: {
+        title: "China's position is our estimate",
+        text: "Erin Meyer does not place China on this scale. She says it does not fit East Asian cultures well, because they reason holistically rather than starting from either principles or applications. The China marker below is our own estimate based on that description.",
+      },
       chinaText:
-        "Meyer does not place China on this scale; she describes Asian thinking as holistic, so our position is an estimate. Show how an idea fits the bigger picture and what it delivers in practice.",
+        "Chinese thinking tends to be holistic: people look at how an idea connects to the wider situation, the relationships involved and the long-term goals, rather than judging it in isolation.",
       example:
         "Instead of asking why a new process works, a Chinese partner asks how it performed at other factories and how it fits their long-term plans.",
       scenario: null,

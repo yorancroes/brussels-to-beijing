@@ -118,6 +118,7 @@
       </div>
       <h2>${esc(s.name)}</h2>
       <p class="def">${esc(s.definition)}</p>
+      ${s.notice ? `<div class="notice"><small>Note</small><b>${esc(s.notice.title)}</b><p>${esc(s.notice.text)}</p></div>` : ""}
 
       <div class="track-wrap">
         <div class="track revealed">
